@@ -37,9 +37,16 @@ The user-facing achievement can still be presented as **Primeiros Passos**.
 
 ### Celo Mainnet
 
-Mainnet deployment is pending explicit approval, final metadata/art, and a
-funded deployer wallet. Do not reuse the Sepolia address for mainnet submission;
-mainnet requires a separate deploy and verification on `celoscan.io`.
+- Contract:
+  `0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0`
+- Transaction:
+  `0x7e95395b40be34dbcde8ab38d5123dfe7668871152e89ab0ce91be03f07168fa`
+- CeloScan:
+  https://celoscan.io/address/0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0#code
+
+The mainnet and Sepolia deployments currently have the same address because
+they were deployed by the same deployer nonce on different networks. Always
+check the chain/explorer URL, not only the address string.
 
 ## Game Integration
 
@@ -103,7 +110,9 @@ Deploy to Celo mainnet only after replacing parameters with final metadata and
 after explicit approval:
 
 ```bash
-bun run deploy:celo
+bun --env-file=.env hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts \
+  --network celo \
+  --parameters ignition/parameters/first-steps-badge.celo-mainnet.json
 ```
 
 Verify with Hardhat:
@@ -125,8 +134,7 @@ For mainnet, use `--network celo` and verify the resulting mainnet address.
 - Do not add token rewards, prizes, yield, deposits, withdrawals or paid lives
   to this delivery.
 - Do not add backend sponsorship without a key custody and abuse-limit design.
-- Do not publish mainnet until metadata, deployer, gas funding and submission
-  requirements are confirmed.
+- Keep Celo Sepolia and Celo mainnet links clearly separated.
 
 ## Documentation
 

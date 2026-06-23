@@ -163,3 +163,46 @@
   `https://sepolia.celoscan.io/address/0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0#code`.
 - Comando usado:
   `bun hardhat verify etherscan --network celoSepolia --contract contracts/TossAndTurnFirstStepsBadge.sol:TossAndTurnFirstStepsBadge 0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0 <metadataURI>`.
+
+## 2026-06-22 - Deploy E Verificacao Celo Mainnet
+
+- Luis aprovou explicitamente o deploy mainnet com `publica`.
+- Beni enviou `1 CELO` para a deployer mainnet:
+  `0xbC97680bF6232bf322b0631114e7BE07b37511da`.
+- Transacao de funding:
+  `https://celoscan.io/tx/0x547e4ff6536aa27fd16c47528034f6e833fc36d39fcbe9abac45a0751990b80c`.
+- Saldo mainnet confirmado antes do deploy: `1 CELO`.
+- Criado arquivo de parametros mainnet:
+  `ignition/parameters/first-steps-badge.celo-mainnet.json`.
+- Metadata mainnet usa `data:application/json;base64,...` com atributo
+  `Network = Celo Mainnet` e imagem publica em Ravi Pages.
+- Validacoes antes do deploy:
+  - `bun run build` passou.
+  - `bun run test` passou: 6 testes.
+  - `bun run typecheck` passou.
+- Deploy executado na Celo mainnet (`42220`) com Hardhat Ignition:
+  `bun --env-file=.env hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts --network celo --parameters ignition/parameters/first-steps-badge.celo-mainnet.json`.
+- A primeira tentativa sem `.env` explicita falhou antes de assinar transacao.
+- A tentativa nao interativa tambem saiu antes de assinar por prompt de
+  confirmacao; o deploy final foi executado em TTY e confirmado com `y`.
+- Contrato mainnet:
+  `0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0`.
+- Observacao: o endereco mainnet ficou igual ao endereco Sepolia porque a mesma
+  deployer publicou com o mesmo nonce em redes diferentes. A rede/explorer deve
+  sempre ser conferida junto com o endereco.
+- Transacao de deploy mainnet:
+  `https://celoscan.io/tx/0x7e95395b40be34dbcde8ab38d5123dfe7668871152e89ab0ce91be03f07168fa`.
+- Bloco mainnet do deploy: `70277229`.
+- Verificacao via CeloScan mainnet executada com sucesso:
+  `https://celoscan.io/address/0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0#code`.
+- Comando usado:
+  `bun --env-file=.env hardhat verify etherscan --network celo --contract contracts/TossAndTurnFirstStepsBadge.sol:TossAndTurnFirstStepsBadge 0x864bAeC5eAefC4E7fc6ba5189d56d5fcEFD2B7D0 <metadataURI>`.
+- Leitura onchain mainnet confirmada via Forno:
+  - `name`: `Toss & Turn First Steps Badge`.
+  - `symbol`: `TTFS`.
+  - `MAX_SUPPLY`: `100`.
+  - `totalSupply`: `0`.
+  - `remainingSupply`: `100`.
+  - `nextTokenId`: `1`.
+  - `metadataURI`: `data:application/json;base64,...`.
+- Saldo restante da deployer depois do deploy: aproximadamente `0.71044363 CELO`.

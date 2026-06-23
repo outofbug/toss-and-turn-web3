@@ -20,7 +20,7 @@
     "build": "hardhat build",
     "test": "hardhat test",
     "typecheck": "tsc --noEmit",
-    "deploy:sepolia": "hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts --network celoSepolia --parameters ignition/parameters/first-steps-badge.example.json",
-    "deploy:celo": "hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts --network celo --parameters ignition/parameters/first-steps-badge.example.json"
+    "deploy:sepolia": "bun --env-file=.env hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts --network celoSepolia --parameters ignition/parameters/first-steps-badge.celo-sepolia.json",
+    "deploy:celo": "bun --env-file=.env hardhat ignition deploy ignition/modules/TossAndTurnFirstStepsBadge.ts --network celo --parameters ignition/parameters/first-steps-badge.celo-mainnet.json"
   }
 }
